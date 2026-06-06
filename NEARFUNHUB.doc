@@ -1,0 +1,77 @@
+﻿<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>NearFunHub</title>
+<style>
+body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.6; margin: 2cm; color: #1a1a1a; }
+h1 { font-size: 22pt; margin-bottom: 4px; }
+.sub { font-size: 12pt; color: #444; margin-bottom: 24px; font-style: italic; }
+h2 { font-size: 14pt; margin-top: 28px; color: #1e40af; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+h3 { font-size: 12pt; margin-top: 16px; color: #334155; }
+p, li { margin-bottom: 10px; }
+ul { padding-left: 22px; }
+a { color: #2563eb; }
+.note { background: #f8fafc; padding: 14px; border-left: 4px solid #8b5cf6; margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<p><strong>BUILT ON NEAR PROTOCOL</strong></p>
+<h1>NearFunHub</h1>
+<p class="sub"><strong>Where NEAR Comes Alive</strong><br>
+Edutainment · Talent · Culture for the NEAR Ecosystem</p>
+<p><em>Pitch deck: NEARfunhub PitchDeck.pdf</em></p>
+
+<h2>What is NearFunHub?</h2>
+<p><strong>NearFunHub</strong> is a community initiative on NEAR focused on making NEAR feel human, fun, and worth showing up for, culture, creativity, and learning people actually enjoy.</p>
+<ol>
+<li><strong>Edutainment</strong>, explain NEAR topics in engaging ways</li>
+<li><strong>Talent discovery</strong>, spotlight creators, not only developers</li>
+<li><strong>Community culture</strong>, challenges, spotlights, shared moments</li>
+</ol>
+
+<div class="note">
+<p><strong>Where we are today:</strong> Early stage. Live on <strong>X</strong> <a href="https://x.com/Nearfunhub">@Nearfunhub</a> and <strong>TikTok</strong> <a href="https://www.tiktok.com/@nearfunhub">@nearfunhub</a>. No Instagram or YouTube yet. Web app in development.</p>
+</div>
+
+<h2>What gap is it trying to fill?</h2>
+<p>NEAR has strong tech and builders, but weak everyday culture. People get overwhelmed, creators lack a home, communities go quiet between events, and culture is treated as optional. NearFunHub adds fun-first entry, creator visibility, ongoing participation (soon STREAK), and a cultural layer beside NEAR Legion.</p>
+
+<h2>What products has it built or considered effective?</h2>
+
+<h3>Live today, X &amp; TikTok</h3>
+<p>Updates, edutainment, UGC video, challenges, spotlights, community growth.</p>
+
+<h3>In development, NearFunHub web app</h3>
+<p>Content and talent discovery hub. Main public face today is X &amp; TikTok.</p>
+
+<h3>Planned programs</h3>
+<p>Meme battles · Creator contests (designers, UGC, AI, animators, video editors) · Spotlights · Social challenges · Watch parties &amp; hangouts · Ecosystem campaigns</p>
+
+<h3>UGC</h3>
+<p>User-generated content by community and outsiders, memes, videos, tutorials, clipping. On X &amp; TikTok now; web hub curates later.</p>
+
+<h3>Coming soon, STREAK integration</h3>
+<p><strong>STREAK</strong> (MontaQ Labs, co-founded): daily check-ins, optional NEAR stakes, pools, leaderboards. NearFunHub = community layer; STREAK = on-chain logic. <strong>Planned, not live yet.</strong></p>
+<p>Members join challenges, stake optionally, compete on leaderboards, share streak stories. Activities now: social challenges, meme battles, creator contests, ecosystem campaigns.</p>
+
+<h3>Other ideas</h3>
+<p>Newbie journey (connect with creators, builders, NEAR core team) · Instagram/YouTube in Phase 2–3</p>
+
+<h2>Core pillars</h2>
+<p>Edutainment · Talent discovery · Interactive fun · Community culture</p>
+
+<h2>Roadmap</h2>
+<p><strong>Phase 1:</strong> Grow X &amp; TikTok, content pillars, early creators, web hub pieces.</p>
+<p><strong>Phase 2:</strong> Spotlights, meme battles, AI &amp; UGC contests, STREAK integration, link to hub.</p>
+<p><strong>Phase 3:</strong> Stronger NEAR brand; more channels if earned.</p>
+
+<h2>Follow us</h2>
+<p>X: <a href="https://x.com/Nearfunhub">https://x.com/Nearfunhub</a><br>
+TikTok: <a href="https://www.tiktok.com/@nearfunhub">https://www.tiktok.com/@nearfunhub</a></p>
+<p>Full doc: docs/NEARFUNHUB.md</p>
+
+</body>
+</html>

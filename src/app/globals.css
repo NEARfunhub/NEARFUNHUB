@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+/* NEAR.org-aligned palette: https://www.near.org/ */
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  --primary: #00ec97;
+  --primary-foreground: #000000;
+  --primary-hover: #33f0ac;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #8a8a8a;
+  --accent: #1a1a1a;
+  --accent-foreground: #ffffff;
+  --destructive: #ff4d6d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #00ec97;
+  --near-green: #00ec97;
+  --near-green-hover: #33f0ac;
+  --near-green-muted: rgba(0, 236, 151, 0.12);
+  --near-surface: #111111;
+  --near-surface-elevated: #1a1a1a;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  --primary: #00ec97;
+  --primary-foreground: #000000;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #8a8a8a;
+  --accent: #1a1a1a;
+  --accent-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #00ec97;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-near-green: var(--near-green);
+  --color-near-blue: var(--near-green);
+  --color-near-purple: var(--near-green);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-md: var(--radius);
+  --radius-sm: calc(var(--radius) - 2px);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+html.dark,
+html:not(.light) {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.011em;
+  overflow-x: clip;
+  min-width: 0;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.032em;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+code, kbd, samp, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: rgba(0, 236, 151, 0.35);
+  color: var(--foreground);
+}
+
+.ambient-bg {
+  background: transparent;
+}
+
+/* Hero: soft green wash like NEAR.org video overlay */
+.near-hero-mesh {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(0, 236, 151, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 70% 30%, rgba(0, 236, 151, 0.04), transparent 50%),
+    #000000;
+}
+
+.near-hero-video-glow {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 35%,
+    rgba(0, 0, 0, 0.9) 80%,
+    #000000 100%
+  );
+}
+
+.near-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
+.text-near-green {
+  color: var(--near-green);
+}
+
+.text-brand-gradient,
+.gradient-text {
+  color: var(--near-green);
+}
+
+.glass-panel {
+  background: rgba(8, 12, 10, 0.42);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.navbar-near {
+  border-radius: 1.25rem;
+}
+
+.footer-near {
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+
+@media (min-width: 640px) {
+  .navbar-near {
+    border-radius: 1.75rem;
+  }
+
+  .footer-near {
+    border-radius: 1.75rem 1.75rem 0 0;
+  }
+}
+
+.glass-card {
+  background: rgba(8, 12, 10, 0.38);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.near-card {
+  background: var(--near-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.near-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--near-surface-elevated);
+}
+
+.near-section-label {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+}
+
+.near-quote {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.card-hover {
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.card-hover:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--near-surface-elevated);
+}
+
+.glass {
+  background: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes near-pulse-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.55; }
+}
+
+.near-glow-orb {
+  animation: near-pulse-glow 10s ease-in-out infinite;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+
+/* Shared utilities: NEAR.org green-only accents */
+.gradient-border {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.gradient-border--glow {
+  box-shadow: 0 0 40px rgba(0, 236, 151, 0.12);
+}
+
+.bg-brand-glow {
+  background: radial-gradient(circle, rgba(0, 236, 151, 0.15) 0%, transparent 70%);
+}
+
+.shadow-premium {
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+.orb-3d {
+  filter: blur(80px);
+}
+
+.orb-3d--near-green {
+  background: rgba(0, 236, 151, 0.18);
+}
+
+.orb-3d--near-green-dim {
+  background: rgba(0, 236, 151, 0.1);
+}
+
+.orb-3d--near-green-faint {
+  background: rgba(0, 236, 151, 0.06);
+}
+
+.orb-3d--near-blue,
+.orb-3d--near-purple {
+  background: rgba(0, 236, 151, 0.12);
+}
+
+/* Responsive layout helpers */
+.safe-px {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.filter-controls {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+@media (min-width: 480px) {
+  .filter-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .filter-controls {
+    display: flex;
+    width: auto;
+    flex: none;
+    flex-wrap: wrap;
+  }
+}
+
+.filter-select-trigger {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .filter-select-trigger {
+    width: 8.75rem;
+  }
+}
+
+.filter-select-trigger--wide {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .filter-select-trigger--wide {
+    width: 11.25rem;
+  }
+}

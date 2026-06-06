@@ -1,0 +1,251 @@
+﻿================================================================================
+NEARFUNHUB
+================================================================================
+
+Pitch deck: NEARfunhub PitchDeck.pdf
+
+BUILT ON NEAR PROTOCOL
+
+Where NEAR Comes Alive
+Edutainment · Talent · Culture for the NEAR Ecosystem
+
+--------------------------------------------------------------------------------
+What is NearFunHub?
+--------------------------------------------------------------------------------
+
+NearFunHub is a community initiative on NEAR focused on one thing most
+ecosystem projects skip: making NEAR feel human, fun, and worth showing up for.
+
+Most NEAR content today is technical, protocol updates, dev tooling, grant
+announcements. That matters for builders. But for everyone else, it can feel
+cold and hard to follow. NearFunHub exists to add the missing layer, culture,
+creativity, and learning that people actually enjoy.
+
+In practice, NearFunHub does three jobs:
+
+  1. Edutainment, explain NEAR topics (AI, chain abstraction, privacy, intents,
+     and more) in ways that are easy to follow, not lecture-heavy.
+
+  2. Talent discovery, give creators, writers, meme makers, designers, and
+     contributors a place to be seen, not only developers with GitHub repos.
+
+  3. Community culture, run activities that bring people together: challenges,
+     spotlights, conversations, and shared moments that build identity around NEAR.
+
+Where we are today (honest snapshot):
+
+  We are early. Our live public presence is on:
+
+    X:     https://x.com/Nearfunhub  (@Nearfunhub)
+    TikTok: https://www.tiktok.com/@nearfunhub  (@nearfunhub)
+
+  These are our main channels right now, threads, updates, ecosystem conversation,
+  UGC video content, and community engagement. We do not yet run Instagram or
+  YouTube accounts. Those may come later when the community grows and needs them.
+
+--------------------------------------------------------------------------------
+What gap is it trying to fill?
+--------------------------------------------------------------------------------
+
+The gap is simple: NEAR has strong technology and strong builders, but weak
+everyday culture for the average person.
+
+Here is what we keep seeing:
+
+  - People hear about NEAR but do not know where to start. They read docs, get
+    overwhelmed, and leave.
+
+  - Creators make memes, threads, art, and explainers, but there is no clear
+    "home" that says: this is NEAR culture, come participate.
+
+  - Communities spike around hackathons and launches, then go quiet until the
+    next event. There is little that keeps daily energy alive.
+
+  - Ecosystem programs focus on building and grants, rightly so, but culture
+    and entertainment are treated as optional. NearFunHub believes they are
+    part of growth too.
+
+What NearFunHub is trying to add:
+
+  - A fun-first entry point, you do not need to be a developer to feel part of NEAR.
+
+  - A creator-friendly space, if you make content, you should have a path to
+    visibility, not only if you ship code.
+
+  - Ongoing participation, challenges, spotlights, and conversations that give
+    people a reason to return, not only show up once. Soon: daily streak challenges
+    via STREAK integration (see below).
+
+  - A cultural layer next to existing NEAR programs (like NEAR Legion), we are
+    not replacing builder communities; we are adding entertainment, education,
+    and vibe where they are thin today.
+
+If NEAR Legion and similar initiatives answer "how do I build on NEAR?",
+NearFunHub wants to answer "why should I care?" and "why is it fun to be here?"
+
+--------------------------------------------------------------------------------
+What products (web apps) has it built or considered would be effective?
+--------------------------------------------------------------------------------
+
+Again, honestly, we are at the beginning. Here is what exists, what we are
+building, and what we believe will work based on our pitch and early planning.
+
+WHAT WE HAVE NOW
+
+  X & TikTok (@Nearfunhub)
+    Our active social channels today.
+    Use: share updates, join ecosystem conversations, post edutainment threads,
+    UGC video content, announce challenges, spotlight creators, and grow
+    community in public.
+
+WHAT WE ARE BUILDING
+
+  NearFunHub web app (this repository)
+    A content and talent discovery hub for the NEAR ecosystem, projects,
+    builders, artists, communities, and fun outreach in one place.
+    Why we think it helps: newcomers need a map; creators need a surface to be
+    found; campaigns need a home beyond scattered links.
+    Status: in development. Not yet the main public face of NearFunHub, X & TT are.
+
+WHAT WE PLAN TO RUN (community programs, not all separate apps)
+
+  These come from our vision deck. They can live on X and TikTok first, then
+  expand to the web hub as we grow:
+
+  Meme battles
+    Community votes on the best NEAR memes. Low barrier, high shareability.
+    Good for culture, not for devs only.
+
+  Creator contests
+    A platform where creatives, designers, video editors, UGC creators, artists,
+    animators, and AI creators, showcase diverse work: ads, talking heads, NFTs,
+    designs, short films, and more. User-generated content for human, relatable
+    communication around NEAR.
+
+  Creator spotlights and talent showcases
+    Regular features on people doing interesting work, not only famous accounts.
+
+  Social challenges
+    Simple participation prompts ("try this", "share your take", "dare") to
+    onboard curious users without wallet stress on day one.
+
+  Watch parties, gaming hangouts, livestreams
+    Planned as the community scales, ways to spend time together, not only read posts.
+
+  Ecosystem campaigns
+    Themed waves of content around NEAR topics, seasons, or events, coordinated
+    on X, TikTok, and eventually on the hub.
+
+WHAT UGC MEANS FOR US
+
+  UGC = User-Generated Content. Content made by community members and outsiders,
+  not only by the NearFunHub team.
+
+  Examples: memes, short videos, tutorials, build threads, art, event recaps (clipping).
+
+  Why we care: culture does not scale if only one account posts. UGC lets the
+  community own the story. On X and TikTok, that starts as replies, quote posts,
+  and tagged submissions. Later, the web hub can collect and spotlight the best of it.
+
+COMING SOON: STREAK + COMMUNITY ACTIVITIES
+
+  NearFunHub is active on X and TikTok today. Next, we plan to make the community
+  more active on the hub, not only reading posts and watching content, but
+  participating every day.
+
+  STREAK integration (planned, not live on NearFunHub yet)
+
+    STREAK is a NEAR-based commitment app built by MontaQ Labs (co-founded):
+    daily check-ins, optional real NEAR stakes, shared challenge pools, and
+    leaderboards. Succeed and you keep your stake (and can share in pool rewards);
+    miss check-ins and you forfeit.
+
+    NearFunHub will integrate STREAK so members can:
+
+      - Join NearFunHub-branded daily challenges
+      - Stake a small amount of NEAR for accountability (optional pools)
+      - Track streaks and compete on community leaderboards
+      - Share wins and check-in stories
+
+    NearFunHub provides the community layer (challenges, campaigns, spotlights).
+    STREAK provides on-chain streak and stake logic, we integrate it, we do not
+    rebuild the blockchain part ourselves.
+
+    Status: planned integration. Coming in the near term.
+
+  Community activities (now and with STREAK)
+
+    These keep people active while we ship full integration:
+
+      - Social challenges on X (@Nearfunhub), reply, tag, participate
+      - Meme battles and creator spotlights
+      - Creator contests (animators, UGC, AI, and more)
+      - Streak stories, members share daily progress
+      - Ecosystem campaigns tied to NEAR topics and events
+
+    STREAK adds daily stakes and leaderboards on top of these activities.
+
+OTHER IDEAS (not live)
+
+  Newbie journey
+    A guided "start here" path for first-time NEAR users to follow and connect
+    with creators, builders, contributors, and the NEAR core team easily.
+    Planned, not shipped.
+
+  More social channels (Instagram, YouTube)
+    Possible in Phase 2–3 if X and TikTok prove traction and we have creator capacity.
+
+WHY THIS MIX
+
+  NearFunHub on X & TikTok = where we talk, listen, and share updates.
+  Web hub = where pathways, discovery, and archives can live tomorrow.
+  Creators (+ AI & social) challenges = how the community stops being an audience
+  and becomes participants.
+
+--------------------------------------------------------------------------------
+Core pillars
+--------------------------------------------------------------------------------
+
+  01  Edutainment, learn NEAR topics through content people want to read or watch
+  02  Talent discovery, spotlight many types of creators, not one narrow profile
+  03  Interactive fun, challenges, contests, hangouts
+  04  Community culture, open, global, beginner-friendly hub
+
+--------------------------------------------------------------------------------
+Values
+--------------------------------------------------------------------------------
+
+  Open to all backgrounds, locations, and skill levels.
+  Extra effort to give women and underrepresented voices equal visibility.
+  Beginners welcome. Experts welcome. No single "correct" way to contribute.
+
+--------------------------------------------------------------------------------
+Roadmap (where we are headed)
+--------------------------------------------------------------------------------
+
+  Phase 1, Now
+    Grow @Nearfunhub on X and TikTok. Define content pillars. Bring in early creators.
+    Ship pieces of the web hub when ready.
+
+  Phase 2, Next
+    Run spotlights, meme battles, creator (AI & UGC) content contests, and
+    cross-community campaigns on X and TikTok.
+    Link programs to the web hub. Integrate STREAK, daily challenges,
+    leaderboards, and active community participation on NearFunHub.
+
+  Phase 3, Later
+    Stronger brand presence across NEAR. More channels only if they earn their place.
+
+--------------------------------------------------------------------------------
+Documents
+--------------------------------------------------------------------------------
+
+  Full write-up: docs/NEARFUNHUB.md
+  Pitch PDF: docs/nearfunhub-vision.pdf / NEARfunhub PitchDeck.pdf
+
+--------------------------------------------------------------------------------
+Follow us
+--------------------------------------------------------------------------------
+
+  X:      https://x.com/Nearfunhub
+  TikTok: https://www.tiktok.com/@nearfunhub
