@@ -1,18 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ExternalLink, Share2, ChevronUp, Bookmark } from "lucide-react";
+import { ExternalLink, Share2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Card3D } from "@/components/ui/card-3d";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ease } from "@/lib/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/components/providers/auth-provider";
-import { useEcosystem } from "@/components/providers/ecosystem-provider";
-import { useRequireAuth } from "@/hooks/use-require-auth";
 import type { Project } from "@/lib/types";
-import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
   project: Project;
@@ -27,27 +23,6 @@ const stageVariant: Record<string, "success" | "warning" | "near"> = {
 
 export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
   const router = useRouter();
-  const { bookmarks, toggleBookmark, upvotedProjects, toggleUpvote } = useAuth();
-  const { adjustProjectUpvote } = useEcosystem();
-  const { requireAuth } = useRequireAuth();
-  const isBookmarked = bookmarks.includes(project.id);
-  const isUpvoted = upvotedProjects.includes(project.id);
-
-  const handleUpvote = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    requireAuth(() => {
-      const wasUpvoted = upvotedProjects.includes(project.id);
-      toggleUpvote(project.id);
-      adjustProjectUpvote(project.id, wasUpvoted ? -1 : 1);
-    });
-  };
-
-  const handleBookmark = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    requireAuth(() => toggleBookmark(project.id));
-  };
 
   return (
     <motion.article
@@ -100,7 +75,7 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
             ))}
           </div>
           <div
-            className="mt-4 flex items-center justify-between border-t border-border/60 pt-4"
+            className="mt-4 flex items-center justify-end border-t border-border/60 pt-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex gap-1">
@@ -128,28 +103,6 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
                   </a>
                 </Button>
               )}
-            </div>
-            <div className="flex items-center gap-0.5">
-              <Button
-                variant="ghost"
-                size="sm"
-                className={cn("h-8 gap-1", isUpvoted && "text-near-green")}
-                onClick={handleUpvote}
-              >
-                <ChevronUp className="h-4 w-4" />
-                {project.upvotes}
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className={cn("h-8 w-8", isBookmarked && "text-foreground")}
-                onClick={handleBookmark}
-                aria-label="Bookmark"
-              >
-                <Bookmark
-                  className={cn("h-4 w-4", isBookmarked && "fill-current")}
-                />
-              </Button>
             </div>
           </div>
         </CardContent>

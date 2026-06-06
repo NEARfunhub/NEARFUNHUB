@@ -3,12 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, Wallet, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/layout/logo";
 import { GlobalSearch } from "@/components/layout/global-search";
-import { useAuth } from "@/components/providers/auth-provider";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -26,7 +25,6 @@ function isActive(pathname: string, href: string) {
 
 export function Navbar() {
   const pathname = usePathname();
-  const { user, connectNEAR, disconnect } = useAuth();
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
@@ -89,26 +87,6 @@ export function Navbar() {
             >
               <Search className="h-5 w-5" />
             </Button>
-            {user ? (
-              <div className="hidden items-center gap-2 sm:flex">
-                <Button asChild variant="outline" size="sm">
-                  <Link href="/dashboard">Dashboard</Link>
-                </Button>
-                <Button variant="ghost" size="sm" onClick={disconnect}>
-                  Sign out
-                </Button>
-              </div>
-            ) : (
-              <Button
-                size="sm"
-                variant="brand"
-                className="hidden sm:flex"
-                onClick={() => connectNEAR()}
-              >
-                <Wallet className="h-4 w-4" />
-                Connect
-              </Button>
-            )}
             <Button
               variant="ghost"
               size="icon"
@@ -145,18 +123,6 @@ export function Navbar() {
                     {link.label}
                   </Link>
                 ))}
-                <Link
-                  href="/dashboard"
-                  className="rounded-lg px-3 py-2.5 text-sm text-muted-foreground"
-                >
-                  Dashboard
-                </Link>
-                {!user && (
-                  <Button variant="brand" className="mt-3" onClick={() => connectNEAR()}>
-                    <Wallet className="h-4 w-4" />
-                    Connect Wallet
-                  </Button>
-                )}
               </nav>
             </motion.div>
           )}

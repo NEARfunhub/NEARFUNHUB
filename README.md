@@ -18,7 +18,7 @@ NearFunHub is the edutainment and culture layer of NEAR, a creator-driven, fun-f
 
 This repository powers the **NearFunHub content hub**, talent and discovery for projects, builders, artists, communities, and fun outreach, with room to grow into the full edutainment platform.
 
-> **Work in progress.** This web app is **not complete** and is still under active development. UI, routes, and features may change at any time without notice. **Projects, builders, artists, community, and events** currently show “Coming soon” until live data is available. Wallet connect is simulated until backend integrations are finished. For the current live community experience, follow us on [X](https://x.com/Nearfunhub) and [TikTok](https://www.tiktok.com/@nearfunhub).
+> **Work in progress.** This web app is **not complete** and is still under active development. UI, routes, and features may change at any time without notice. **Projects, builders, artists, community, and events** currently show “Coming soon” until live data is available. For the current live community experience, follow us on [X](https://x.com/Nearfunhub) and [TikTok](https://www.tiktok.com/@nearfunhub).
 
 ### Documentation
 
@@ -82,22 +82,7 @@ Without Supabase credentials, directory sections show “Coming soon” until th
 
 - **Coming soon sections:** projects, builders, artists, community, events (no live directory data yet)
 - Global search (`Ctrl+K`) for projects and builders (coming soon)
-- Dark / light mode toggle
-- NEAR wallet connect (simulated; swap for `@near-wallet-selector`)
-- Google sign-in fallback (simulated)
-- Upvote & bookmark projects (localStorage)
-- AI project recommender (interest-based)
 - Responsive mobile-first layout
-
-## NEAR Wallet Integration
-
-The auth provider uses a simulated wallet connection. For production:
-
-```bash
-npm install @near-wallet-selector/core @near-wallet-selector/modal-ui @near-wallet-selector/my-near-wallet
-```
-
-Update `src/components/providers/auth-provider.tsx` with the wallet selector setup.
 
 ## Project Structure
 
@@ -109,7 +94,7 @@ src/
 │   ├── layout/       # Navbar, footer, search
 │   ├── home/         # Hero, sections
 │   ├── projects/     # Project cards
-│   └── providers/    # Theme, auth
+│   └── providers/    # Theme, ecosystem
 └── lib/
     ├── data/mock.ts  # Seed data
     ├── supabase/     # Supabase client
