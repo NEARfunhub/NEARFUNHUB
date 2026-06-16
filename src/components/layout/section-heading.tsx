@@ -40,7 +40,7 @@ export function SectionHeading({
       {href && (
         <Link
           href={href}
-          className="group inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-all hover:border-near-green/40 hover:text-foreground"
+          className="group inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/30 px-4 py-2 text-sm font-medium text-muted-foreground transition-all hover:border-near-green/30 hover:bg-near-green-muted hover:text-foreground"
         >
           {linkLabel}
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />

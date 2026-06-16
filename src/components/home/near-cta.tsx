@@ -1,27 +1,25 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedSection } from "@/components/layout/animated-section";
 import { PageContainer } from "@/components/layout/page-container";
 
 export function NearCta() {
   return (
-    <AnimatedSection className="border-t border-border py-16 sm:py-24 lg:py-32">
+    <AnimatedSection className="border-t border-border section-py-lg">
       <PageContainer>
-        <div className="near-card rounded-2xl p-6 sm:p-10 md:p-14 lg:flex lg:items-center lg:justify-between lg:gap-12">
-          <div className="min-w-0 max-w-xl">
+        <div className="cta-card relative p-8 sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-12">
+          <div className="relative z-10 min-w-0 max-w-lg">
             <p className="near-section-label">Join the hub</p>
-            <h2 className="font-display mt-3 text-[clamp(1.5rem,5vw,2.25rem)] font-medium tracking-tight sm:text-4xl">
+            <h2 className="font-display mt-4 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
               Build the culture with us
             </h2>
-            <p className="mt-4 text-muted-foreground">
-              Follow on X and TikTok for edutainment, creator spotlights, challenges,
-              and STREAK launch updates.
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Follow for edutainment, creator spotlights, and launch updates.
             </p>
           </div>
-          <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row lg:mt-0 lg:shrink-0">
+          <div className="relative z-10 mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:mt-0 lg:shrink-0">
             <Button asChild size="lg" variant="brand" className="w-full sm:w-auto">
               <a
                 href="https://x.com/Nearfunhub"
@@ -38,6 +36,7 @@ export function NearCta() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <Play className="h-4 w-4" />
                 TikTok
               </a>
             </Button>

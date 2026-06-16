@@ -68,7 +68,11 @@ export function GlassBallScene() {
 
   return (
     <>
-      <Environment files="/env/warehouse.hdr" environmentIntensity={1} />
+      <Environment
+        files="/env/warehouse.hdr"
+        environmentIntensity={1}
+        background={false}
+      />
       <ambientLight intensity={0.4} />
       <pointLight position={[0, 0, 3]} intensity={0.6} color={0x33dd77} />
 

@@ -6,7 +6,7 @@ import { Logo } from "@/components/layout/logo";
 const exploreLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/builders", label: "Builders" },
-  { href: "/artists", label: "Artists" },
+  { href: "/creators", label: "Creators" },
   { href: "/community", label: "Community" },
   { href: "/events", label: "Events" },
 ];
@@ -86,7 +86,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} NearFunHub. All rights reserved.</p>
           <p>Built on NEAR Protocol</p>
         </div>

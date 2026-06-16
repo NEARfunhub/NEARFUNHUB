@@ -1,24 +1,13 @@
-"use client";
-
-import Link from "next/link";
 import { PageContainer } from "@/components/layout/page-container";
-import { PageHeader } from "@/components/layout/page-header";
-import { PageShell } from "@/components/layout/page-shell";
-import { ComingSoon } from "@/components/layout/coming-soon";
-import { Button } from "@/components/ui/button";
+import { AdminPanel } from "@/components/admin/admin-panel";
+import { getAdminStore } from "@/lib/actions/admin-ecosystem";
 
-export default function AdminPage() {
+export default async function AdminPage() {
+  const store = await getAdminStore();
+
   return (
-    <PageShell>
-      <PageContainer>
-        <PageHeader title="Admin Panel" description="Review and moderate submissions." />
-        <ComingSoon description="Moderation tools are coming soon." />
-        <div className="mt-6 text-center">
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/">Go home</Link>
-          </Button>
-        </div>
-      </PageContainer>
-    </PageShell>
+    <PageContainer className="py-10 sm:py-14">
+      <AdminPanel store={store} />
+    </PageContainer>
   );
 }

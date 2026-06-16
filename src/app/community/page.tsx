@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";

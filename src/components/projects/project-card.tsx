@@ -42,7 +42,7 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
         }}
       >
         <CardHeader className="flex flex-row items-start gap-4 pb-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-base font-medium text-foreground">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-base font-medium text-foreground">
             {project.name.charAt(0)}
           </div>
           <div className="min-w-0 flex-1">

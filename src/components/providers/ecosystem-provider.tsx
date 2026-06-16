@@ -22,17 +22,11 @@ import type {
   ProjectStage,
 } from "@/lib/types";
 
-const PROJECTS_KEY = "nearhub_projects";
-
 function slugify(name: string) {
   return name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
-}
-
-function loadProjects(): Project[] {
-  return seedProjects;
 }
 
 export interface SubmitProjectInput {
@@ -65,23 +59,39 @@ interface EcosystemContextValue {
   adjustProjectUpvote: (id: string, delta: number) => void;
   pendingProjects: Project[];
   isReady: boolean;
+  refresh: () => Promise<void>;
 }
 
 const EcosystemContext = React.createContext<EcosystemContextValue | null>(null);
 
 export function EcosystemProvider({ children }: { children: React.ReactNode }) {
   const [projects, setProjects] = React.useState<Project[]>(seedProjects);
+  const [builders, setBuilders] = React.useState<Builder[]>(seedBuilders);
+  const [artists, setArtists] = React.useState<Artist[]>(seedArtists);
+  const [communityMembers, setCommunityMembers] =
+    React.useState<CommunityMember[]>(seedCommunity);
+  const [events, setEvents] = React.useState<Event[]>(seedEvents);
   const [isReady, setIsReady] = React.useState(false);
 
-  React.useEffect(() => {
-    setProjects(loadProjects());
-    setIsReady(true);
+  const refresh = React.useCallback(async () => {
+    try {
+      const res = await fetch("/api/ecosystem");
+      if (res.ok) {
+        const data = await res.json();
+        setProjects(data.projects ?? seedProjects);
+        setBuilders(data.builders ?? seedBuilders);
+        setArtists(data.artists ?? seedArtists);
+        setCommunityMembers(data.communityMembers ?? seedCommunity);
+        setEvents(data.events ?? seedEvents);
+      }
+    } catch {
+      // keep current state
+    }
   }, []);
 
-  const persist = React.useCallback((next: Project[]) => {
-    setProjects(next);
-    localStorage.setItem(PROJECTS_KEY, JSON.stringify(next));
-  }, []);
+  React.useEffect(() => {
+    refresh().finally(() => setIsReady(true));
+  }, [refresh]);
 
   const getProjectBySlug = React.useCallback(
     (slug: string) => projects.find((p) => p.slug === slug),
@@ -94,13 +104,13 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
   );
 
   const getBuilderById = React.useCallback(
-    (id: string) => seedBuilders.find((b) => b.id === id),
-    []
+    (id: string) => builders.find((b) => b.id === id),
+    [builders]
   );
 
   const getArtistById = React.useCallback(
-    (id: string) => seedArtists.find((a) => a.id === id),
-    []
+    (id: string) => artists.find((a) => a.id === id),
+    [artists]
   );
 
   const getJobById = React.useCallback(
@@ -109,8 +119,8 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
   );
 
   const getEventById = React.useCallback(
-    (id: string) => seedEvents.find((e) => e.id === id),
-    []
+    (id: string) => events.find((e) => e.id === id),
+    [events]
   );
 
   const submitProject = React.useCallback(
@@ -136,43 +146,29 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
         featured: false,
         created_at: new Date().toISOString().slice(0, 10),
       };
-      const next = [project, ...projects];
-      persist(next);
+      setProjects((prev) => [project, ...prev]);
       return project;
     },
-    [projects, persist]
+    [projects]
   );
 
-  const approveProject = React.useCallback(
-    (id: string) => {
-      persist(
-        projects.map((p) =>
-          p.id === id ? { ...p, status: "active" as const } : p
-        )
-      );
-    },
-    [projects, persist]
-  );
+  const approveProject = React.useCallback((id: string) => {
+    setProjects((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, status: "active" as const } : p))
+    );
+  }, []);
 
-  const rejectProject = React.useCallback(
-    (id: string) => {
-      persist(projects.filter((p) => p.id !== id));
-    },
-    [projects, persist]
-  );
+  const rejectProject = React.useCallback((id: string) => {
+    setProjects((prev) => prev.filter((p) => p.id !== id));
+  }, []);
 
-  const adjustProjectUpvote = React.useCallback(
-    (id: string, delta: number) => {
-      persist(
-        projects.map((p) =>
-          p.id === id
-            ? { ...p, upvotes: Math.max(0, p.upvotes + delta) }
-            : p
-        )
-      );
-    },
-    [projects, persist]
-  );
+  const adjustProjectUpvote = React.useCallback((id: string, delta: number) => {
+    setProjects((prev) =>
+      prev.map((p) =>
+        p.id === id ? { ...p, upvotes: Math.max(0, p.upvotes + delta) } : p
+      )
+    );
+  }, []);
 
   const pendingProjects = projects.filter((p) => p.status === "beta");
 
@@ -180,11 +176,11 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
     <EcosystemContext.Provider
       value={{
         projects,
-        builders: seedBuilders,
-        artists: seedArtists,
-        communityMembers: seedCommunity,
+        builders,
+        artists,
+        communityMembers,
         jobs: seedJobs,
-        events: seedEvents,
+        events,
         ecosystemUpdates,
         trendingCommunities,
         getProjectBySlug,
@@ -199,6 +195,7 @@ export function EcosystemProvider({ children }: { children: React.ReactNode }) {
         adjustProjectUpvote,
         pendingProjects,
         isReady,
+        refresh,
       }}
     >
       {children}

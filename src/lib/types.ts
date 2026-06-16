@@ -1,4 +1,4 @@
-﻿export type ProjectCategory =
+export type ProjectCategory =
   | "DeFi"
   | "AI"
   | "Gaming"
@@ -122,4 +122,19 @@ export interface Contribution {
 export interface Bookmark {
   user_id: string;
   project_id: string;
+}
+
+export type EntityType =
+  | "project"
+  | "builder"
+  | "creator"
+  | "community"
+  | "event";
+
+export interface EcosystemStore {
+  projects: Project[];
+  builders: Builder[];
+  artists: Artist[];
+  communityMembers: CommunityMember[];
+  events: Event[];
 }

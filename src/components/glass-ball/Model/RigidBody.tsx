@@ -12,7 +12,7 @@ export const ModelRigidBody: FC<PropsWithChildren> = ({ children }) => {
   useFrame(() => {
     const body = ref.current;
     body?.applyImpulse(
-      vec.copy(body.translation()).negate().multiplyScalar(0.028),
+      vec.copy(body.translation()).negate().multiplyScalar(0.045),
       true
     );
   });

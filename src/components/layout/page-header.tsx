@@ -27,7 +27,7 @@ export function PageHeader({
       )}
     >
       <div className="min-w-0">
-        <h1 className="font-display text-[clamp(1.75rem,5vw,3rem)] font-medium tracking-tight sm:text-4xl lg:text-5xl">
+        <h1 className="font-display text-[clamp(1.75rem,5vw,3rem)] font-bold tracking-tight sm:text-4xl lg:text-5xl">
           {title}
         </h1>
         {description && (

@@ -1,6 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
+import { Outfit, Tinos } from "next/font/google";
+
+const tinos = Tinos({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-primary",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-secondary",
+  display: "swap",
+});
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { EcosystemProvider } from "@/components/providers/ecosystem-provider";
 import { Navbar } from "@/components/layout/navbar";
@@ -27,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#d4f0e4",
   width: "device-width",
   initialScale: 1,
 };
@@ -40,11 +52,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} dark`}
+      className={`${tinos.variable} ${outfit.variable} light`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-transparent font-sans antialiased">
-        <ThemeProvider forcedTheme="dark">
+      <body className="min-h-screen bg-background font-sans antialiased">
+        <ThemeProvider forcedTheme="light">
           <EcosystemProvider>
             <SiteGlassBackground />
             <div className="relative z-10 flex min-h-screen flex-col">

@@ -21,7 +21,7 @@ export function HeroShowcase() {
           <div className="flex items-center gap-2 border-b border-border/60 bg-muted/40 px-4 py-3">
             <div className="flex gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/30" />
+              <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
               <span className="h-2.5 w-2.5 rounded-full bg-near-green/80" />
             </div>
             <span className="mx-auto text-xs font-medium text-muted-foreground">
@@ -31,7 +31,7 @@ export function HeroShowcase() {
 
           <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-6">
             <motion.div
-              className="col-span-2 rounded-xl border border-white/10 bg-[#111111] p-5 sm:col-span-1"
+              className="col-span-2 rounded-xl border border-border bg-card p-5 sm:col-span-1"
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             >
@@ -71,7 +71,7 @@ export function HeroShowcase() {
             </motion.div>
 
             <motion.div
-              className="rounded-xl border border-white/10 bg-[#111111] p-5 sm:col-span-2"
+              className="rounded-xl border border-border bg-card p-5 sm:col-span-2"
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
             >

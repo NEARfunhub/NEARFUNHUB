@@ -17,7 +17,11 @@ export function GlassBallCanvas() {
         dpr={[1, 2]}
         frameloop="always"
         camera={{ fov: 60, position: [0, 0, 5] }}
-        gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
+        style={{ background: "transparent" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => {
+          gl.setClearColor(0x000000, 0);
+        }}
       >
         <GlassBallScene />
       </Canvas>

@@ -9,6 +9,7 @@ import { useDeviceOrientationDelta } from "@/hooks/glass-ball/useDeviceOrientati
 import { useMouseMoveDelta } from "@/hooks/glass-ball/useMouseMoveDelta";
 import { useScreenPositionDelta } from "@/hooks/glass-ball/useScreenPositionDelta";
 
+import { BallOutline } from "./BallOutline";
 import { InnerBall } from "./InnerBall";
 
 const parallax = 1.4;
@@ -47,6 +48,7 @@ export function Pointer() {
           <sphereGeometry args={[0.9, 32, 32]} />
           <meshBasicMaterial transparent opacity={0} />
         </mesh>
+        <BallOutline />
         <InnerBall />
       </group>
     </RigidBody>

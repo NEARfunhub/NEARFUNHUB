@@ -115,7 +115,7 @@ export function AIRecommender() {
                   <motion.li key={p.id} variants={staggerItem}>
                     <Link
                       href={`/projects/${p.slug}`}
-                      className="flex items-center justify-between rounded-xl border border-white/10 bg-[#111111] px-4 py-3.5 text-sm transition-all hover:border-white/20 hover:bg-[#1a1a1a]"
+                      className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3.5 text-sm transition-all hover:border-near-green/30 hover:bg-muted"
                     >
                       <span className="font-medium">{p.name}</span>
                       <Badge variant="outline">{p.category}</Badge>

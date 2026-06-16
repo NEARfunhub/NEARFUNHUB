@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import * as AvatarPrimitive from "@radix-ui/react-avatar";
@@ -38,7 +38,7 @@ const AvatarFallback = React.forwardRef<
   <AvatarPrimitive.Fallback
     ref={ref}
     className={cn(
-      "flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-zinc-700 to-zinc-900 text-sm font-medium text-white dark:from-zinc-300 dark:to-zinc-100 dark:text-zinc-900",
+      "flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-near-green/80 to-near-green text-sm font-medium text-primary-foreground",
       className
     )}
     {...props}

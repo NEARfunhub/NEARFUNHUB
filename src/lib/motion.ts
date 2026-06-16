@@ -1,4 +1,4 @@
-﻿export const ease = [0.22, 1, 0.36, 1] as const;
+export const ease = [0.22, 1, 0.36, 1] as const;
 
 export const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -43,11 +43,11 @@ export const staggerItem = {
 };
 
 export const pageTransition = {
-  initial: { opacity: 0, y: 10 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -8 },
+  initial: { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
+  animate: { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" },
+  exit: { opacity: 0.4, y: "-8vh", scale: 0.96 },
 };
 
-export const defaultTransition = { duration: 0.45, ease };
+export const defaultTransition = { duration: 0.55, ease };
 
 export const springTransition = { type: "spring" as const, stiffness: 260, damping: 24 };

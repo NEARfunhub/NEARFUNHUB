@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -15,7 +15,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         animate={pageTransition.animate}
         exit={pageTransition.exit}
         transition={defaultTransition}
-        className="flex-1"
+        className="flex-1 will-change-transform"
       >
         {children}
       </motion.div>

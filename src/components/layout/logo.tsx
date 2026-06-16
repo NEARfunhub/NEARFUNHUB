@@ -20,7 +20,7 @@ export function Logo({ className, showText = true, imageClassName }: LogoProps) 
         width={32}
         height={32}
         priority
-        className={cn("h-8 w-8 shrink-0 object-contain", imageClassName)}
+        className={cn("h-8 w-8 shrink-0 rounded-md object-contain", imageClassName)}
       />
       {showText && (
         <span className="hidden text-[15px] font-medium tracking-tight text-foreground min-[380px]:inline">

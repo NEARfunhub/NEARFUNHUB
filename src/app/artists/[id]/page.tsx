@@ -1,23 +1,10 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import Link from "next/link";
-import { PageContainer } from "@/components/layout/page-container";
-import { ComingSoon } from "@/components/layout/coming-soon";
-import { Button } from "@/components/ui/button";
-
-export default function ArtistDetailPage() {
-  return (
-    <PageContainer narrow>
-      <ComingSoon
-        description="Creator profiles are coming soon."
-        actionLabel="Back to Artists"
-        actionHref="/artists"
-      />
-      <div className="mt-6 text-center">
-        <Button asChild variant="ghost" size="sm">
-          <Link href="/">Go home</Link>
-        </Button>
-      </div>
-    </PageContainer>
-  );
+export default async function ArtistDetailRedirectPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  redirect(`/creators/${id}`);
 }

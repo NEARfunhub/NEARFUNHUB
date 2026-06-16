@@ -13,24 +13,36 @@ const items = [
   "Oracles",
   "Bridges",
   "RWAs",
-];
+] as const;
+
+function MarqueeUnit({ label }: { label: string }) {
+  return (
+    <span className="marquee-unit">
+      <span className="text-sm font-medium tracking-[0.04em] text-foreground/55">
+        {label}
+      </span>
+      <span className="marquee-dot" aria-hidden />
+    </span>
+  );
+}
 
 export function EcosystemMarquee() {
-  const doubled = [...items, ...items];
+  const loop = [...items, ...items];
 
   return (
-    <section className="relative overflow-hidden border-y border-border/50 bg-card/30 py-4 sm:py-6">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent sm:w-24" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent sm:w-24" />
-      <div className="flex animate-marquee gap-10 whitespace-nowrap">
-        {doubled.map((label, i) => (
-          <span
-            key={`${label}-${i}`}
-            className="font-display text-sm font-medium tracking-wide text-muted-foreground/80 sm:text-base"
-          >
-            {label}
-            <span className="mx-10 text-brand-gradient opacity-60">◆</span>
-          </span>
+    <section className="marquee-glass relative overflow-hidden py-4 sm:py-5">
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 marquee-fade-left sm:w-28"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 marquee-fade-right sm:w-28"
+        aria-hidden
+      />
+
+      <div className="marquee-track animate-marquee">
+        {loop.map((label, i) => (
+          <MarqueeUnit key={`${label}-${i}`} label={label} />
         ))}
       </div>
     </section>

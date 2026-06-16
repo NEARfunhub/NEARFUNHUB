@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +17,8 @@ function isExternalHref(href: string) {
 }
 
 export function ComingSoon({
-  title = "Coming soon",
-  description = "We're building this section. Check back soon or follow us on social for updates.",
+  title = "Launching soon",
+  description = "We're building this section. Follow us for updates.",
   actionLabel,
   actionHref,
   className,
@@ -27,16 +27,17 @@ export function ComingSoon({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/60 text-center",
-        compact ? "px-6 py-10" : "px-6 py-16",
+        "flex flex-col items-center justify-center rounded-xl border border-border/60 bg-card/40 text-center backdrop-blur-sm",
+        compact ? "px-6 py-12" : "px-8 py-16",
         className
       )}
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted text-near-green">
-        <Clock className="h-5 w-5" />
+      <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-near-green/20 bg-near-green-muted text-near-green">
+        <Sparkles className="h-5 w-5" />
       </div>
-      <h3 className="font-display text-lg font-medium sm:text-xl">{title}</h3>
-      <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+      <span className="status-pill mb-3">In development</span>
+      <h3 className="font-display text-lg font-bold sm:text-xl">{title}</h3>
+      <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
         {description}
       </p>
       {actionLabel && actionHref && (

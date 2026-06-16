@@ -13,9 +13,10 @@ function createFallbackLogo(): CanvasTexture {
   canvas.height = size;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
     ctx.fillStyle = "#000000";
-    ctx.font = "bold 280px Geist Sans, system-ui, sans-serif";
+    ctx.font = "bold 280px Tinos, Georgia, serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText("N", size / 2, size / 2 + 12);
